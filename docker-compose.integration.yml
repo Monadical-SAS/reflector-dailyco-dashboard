@@ -1,0 +1,41 @@
+# Add this to the parent reflector/docker-compose.yml
+
+# ============================================
+# Daily.co Observability Dashboard Service
+# ============================================
+# Copy this service definition into the parent docker-compose.yml
+# under the 'services:' section
+
+  dashboard:
+    image: node:22-alpine
+    container_name: daily-dashboard
+    working_dir: /app
+    command: sh -c "pnpm install && pnpm dev"
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./daily-co-dashboard:/app
+      - dashboard_node_modules:/app/node_modules
+    environment:
+      # Database connection - use 'postgres' service name for Docker networking
+      - DATABASE_URL=postgresql://reflector:password@postgres:5432/reflector
+      # Daily.co API key (should already be in parent .env)
+      - DAILYCO_API_KEY=${DAILYCO_API_KEY}
+      # AWS S3 credentials (should already be in parent .env)
+      - TRANSCRIPT_STORAGE_AWS_ACCESS_KEY_ID=${TRANSCRIPT_STORAGE_AWS_ACCESS_KEY_ID}
+      - TRANSCRIPT_STORAGE_AWS_SECRET_ACCESS_KEY=${TRANSCRIPT_STORAGE_AWS_SECRET_ACCESS_KEY}
+      - TRANSCRIPT_STORAGE_AWS_REGION=${TRANSCRIPT_STORAGE_AWS_REGION:-us-east-1}
+      - PORT=3001
+      - NODE_ENV=development
+    depends_on:
+      - postgres
+    networks:
+      - default
+
+# ============================================
+# Add this volume definition under 'volumes:'
+# ============================================
+
+volumes:
+  dashboard_node_modules:
+    driver: local

@@ -10,6 +10,21 @@ yarn.lock
 .vercel
 .output
 .nitro
+
+# Ralph agentic files
+.ralph_session
+.ralph_session_history
+.circuit_breaker_*
+.call_count
+.exit_signals
+.last_reset
+.response_analysis
+status.json
+progress.json
+logs/
+
+# Build output
+dist/
 /build/
 /api/
 /server/build

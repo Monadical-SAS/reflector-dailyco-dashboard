@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  dashboard:
+    image: node:22-alpine
+    container_name: daily-dashboard
+    working_dir: /app
+    command: sh -c "pnpm install && pnpm dev"
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./:/app
+      - dashboard_node_modules:/app/node_modules
+    env_file:
+      - .env.local
+    environment:
+      - PORT=3001
+      - NODE_ENV=development
+    networks:
+      - reflector_network
+
+volumes:
+  dashboard_node_modules:
+    driver: local
+
+networks:
+  reflector_network:
+    external: true
+    # If integrating with parent docker-compose, use the existing network
+    # Otherwise, create with: docker network create reflector_network

@@ -14,9 +14,9 @@ export default defineConfig({
     tsConfigPaths({
       projects: ['./tsconfig.json'],
     }),
-    viteReact(),
     tanstackStart({
       srcDirectory: 'src',
     }),
+    viteReact(),
   ],
 })

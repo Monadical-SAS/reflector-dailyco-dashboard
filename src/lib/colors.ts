@@ -17,15 +17,15 @@ export function generateColorFromId(id: string): string {
   const hue = Math.abs(hash) % 360
 
   // Use consistent saturation and lightness for good visibility
-  // 70% saturation for vibrant but not overwhelming colors
-  // 85% lightness for pastel background that doesn't interfere with text
-  return `hsl(${hue}, 70%, 85%)`
+  // 75% saturation for vibrant colors
+  // 65% lightness for clear visibility without being too dark
+  return `hsl(${hue}, 75%, 65%)`
 }
 
 /**
  * Grey color for orphan recordings (no meeting_id)
  */
-export const ORPHAN_COLOR = 'hsl(0, 0%, 90%)'
+export const ORPHAN_COLOR = 'hsl(0, 0%, 70%)'
 
 /**
  * Dark mode version of grey for orphans
